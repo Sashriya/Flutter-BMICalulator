@@ -38,8 +38,13 @@ class _BMIScreenState extends State<BMIScreen> {
     final weightInput = double.tryParse(weight.text);
     if(heightInput != null && weightInput != null) {
       final bmi = weightInput / ((heightInput/100)*(heightInput/100));
+      String status = "";
+      if(bmi<18.5) status = "UnderWeight";
+      else if(bmi<24.9) status = "Normal";
+      else if(bmi<29.9) status = "Overweight";
+      else status = "Obese";
       setState(() {
-        result = "Your BMI Weight is" + " " + bmi.toStringAsFixed(2);
+        result = "Your BMI Weight is ${bmi.toStringAsFixed(1)}($status)";
         height.clear();
         weight.clear();
       });
